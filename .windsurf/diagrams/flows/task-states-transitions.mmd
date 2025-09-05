@@ -1,0 +1,163 @@
+stateDiagram-v2
+    %% Task Manager - Estados y Transiciones de Tareas
+
+    [*] --> Draft : Crear nueva tarea
+
+    state Draft {
+        [*] --> Editing
+        Editing --> Validating : Completar campos
+        Validating --> Editing : Campos inválidos
+        Validating --> Ready : Validación exitosa
+    }
+    Draft --> Todo : Guardar tarea
+    Draft --> [*] : Cancelar/Eliminar
+
+    state Todo {
+        [*] --> Pending
+        Pending --> Scheduled : Asignar fecha
+        Scheduled --> Pending : Remover fecha
+        Pending --> Assigned : Asignar usuario
+        Assigned --> Pending : Desasignar
+    }
+    Todo --> InProgress : Iniciar trabajo
+    Todo --> Blocked : Marcar bloqueada
+    Todo --> Draft : Editar
+    Todo --> [*] : Eliminar
+
+    state InProgress {
+        [*] --> Working
+        Working --> Paused : Pausar
+        Paused --> Working : Reanudar
+        Working --> Review : Solicitar revisión
+        Review --> Working : Requiere cambios
+    }
+    InProgress --> Completed : Completar
+    InProgress --> Blocked : Bloquear
+    InProgress --> Todo : Regresar a pendiente
+
+    state Blocked {
+        [*] --> WaitingDependency
+        WaitingDependency --> WaitingResource
+        WaitingResource --> WaitingApproval
+        WaitingApproval --> WaitingDependency
+        note right of WaitingDependency : Esperando otras tareas
+        note right of WaitingResource : Falta de recursos
+        note right of WaitingApproval : Esperando aprobación
+    }
+    Blocked --> Todo : Desbloquear
+    Blocked --> InProgress : Resolver y continuar
+    Blocked --> [*] : Cancelar
+
+    state Completed {
+        [*] --> Done
+        Done --> Verified : Verificar calidad
+        Verified --> Done : Re-verificar
+        Verified --> Archived : Archivar
+        note right of Done : Trabajo terminado
+        note right of Verified : Calidad confirmada
+        note right of Archived : Archivada permanentemente
+    }
+    Completed --> InProgress : Reabrir
+    Completed --> [*] : Eliminar definitivamente
+
+    %% Subestados
+    state Subtask {
+        state Dependent
+        state Independent
+        [*] --> Independent
+        Independent --> Dependent : Crear dependencia
+        Dependent --> Independent : Remover dependencia
+    }
+
+    state Priority {
+        state Low
+        state Medium
+        state High
+        state Critical
+        [*] --> Medium
+        Low --> Medium : Aumentar
+        Medium --> High : Aumentar
+        High --> Critical : Urgente
+        Critical --> High : Reducir
+        High --> Medium : Reducir
+        Medium --> Low : Reducir
+    }
+
+    state Category {
+        state Personal
+        state Work
+        state Project
+        state Maintenance
+        [*] --> Personal
+        Personal --> Work : Cambiar contexto
+        Work --> Project : Asignar a proyecto
+        Project --> Maintenance : Tarea de mantenimiento
+        Maintenance --> Personal : Volver a personal
+    }
+
+    state TimeEvents {
+        state Overdue
+        state DueSoon
+        state OnTime
+        OnTime --> DueSoon : Acercarse fecha límite
+        DueSoon --> Overdue : Pasar fecha límite
+        Overdue --> OnTime : Extender fecha
+    }
+
+    Todo --> TimeEvents : Monitoreo automático
+    InProgress --> TimeEvents : Monitoreo automático
+    Blocked --> TimeEvents : Monitoreo automático
+
+    state Notifications {
+        state Reminder
+        state Alert
+        state Escalation
+        [*] --> Reminder
+        Reminder --> Alert : Sin acción
+        Alert --> Escalation : Crítico
+        Escalation --> [*] : Resuelto
+    }
+    DueSoon --> Notifications : Activar recordatorio
+    Overdue --> Notifications : Activar alerta
+    Critical --> Notifications : Activar escalación
+
+    state Collaboration {
+        state Solo
+        state Shared
+        state Delegated
+        state UnderReview
+        [*] --> Solo
+        Solo --> Shared : Compartir
+        Shared --> Delegated : Delegar
+        Delegated --> UnderReview : Enviar para revisión
+        UnderReview --> Solo : Aprobar
+        UnderReview --> Shared : Requiere cambios
+    }
+    Todo --> Collaboration : Configurar colaboración
+    InProgress --> Collaboration : Cambiar modo colaboración
+
+    state Sync {
+        state LocalOnly
+        state Syncing
+        state Synced
+        state Conflict
+        [*] --> LocalOnly
+        LocalOnly --> Syncing : Iniciar sync
+        Syncing --> Synced : Éxito
+        Syncing --> Conflict : Error
+        Conflict --> Syncing : Resolver
+        Synced --> LocalOnly : Trabajar offline
+    }
+    Draft --> Sync : Auto-sync
+    Todo --> Sync : Auto-sync
+    InProgress --> Sync : Auto-sync
+    Completed --> Sync : Auto-sync
+
+    note top of Draft : Estado inicial para nuevas tareas
+    note top of Todo : Estado por defecto después de crear
+    note top of InProgress : Estado activo de trabajo
+    note top of Completed : Estado final exitoso
+    note top of Blocked : Estado temporal de impedimento
+    note bottom of [*] : 📝 Borrador → 📋 Por Hacer → 🔄 En Progreso → ✅ Completada
+    note bottom of [*] : 🚫 Bloqueada (estado temporal)
+    note bottom of [*] : ⚡ Prioridad | 🏷️ Categoría | ⏰ Tiempo | 🔔 Notificaciones

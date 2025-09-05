@@ -1,0 +1,26 @@
+---
+title: User Authentication Flow - Sequence Diagram
+---
+
+sequenceDiagram
+    actor User
+    participant LoginPage
+    participant AuthService
+    participant UserDB
+    participant Dashboard
+    
+    User->>LoginPage: Enter credentials
+    LoginPage->>AuthService: validateCredentials(email, password)
+    AuthService->>UserDB: findUserByEmail(email)
+    UserDB-->>AuthService: userData
+    
+    alt Valid Credentials
+        AuthService->>AuthService: verifyPassword(password, storedHash)
+        AuthService->>UserDB: updateLastLogin(userId)
+        AuthService-->>LoginPage: authToken
+        LoginPage->>Dashboard: redirectToDashboard(authToken)
+        Dashboard-->>User: Display dashboard content
+    else Invalid Credentials
+        AuthService-->>LoginPage: authenticationError
+        LoginPage-->>User: Display error message
+    end

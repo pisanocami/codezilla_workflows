@@ -1,0 +1,95 @@
+flowchart TB
+    %% Master Orchestration System
+    subgraph "🤖 AI Project Manager"
+        PM[AI Project Manager]
+        PM --> ANALYZE[Complexity Analysis]
+        PM --> DECIDE[Path Decision]
+        PM --> MONITOR[Continuous Monitoring]
+    end
+
+    subgraph "📊 Strategic Intelligence"
+        SI["/vibe-coder-intelligence/"]
+        SI --> MARKET[Market Analysis]
+        SI --> COMPETITORS[Competitor Research]
+        SI --> GAPS[Gap Identification]
+        SI --> SCORE[Complexity Score]
+    end
+
+    subgraph "🚀 Execution Paths"
+        RAPID["/vibe-coder-rapid<br>MVP in 24-48h"]
+        MASTER["/vibe-coder-master<br>Complete Development"]
+        RAPID --> R1[Essential Components]
+        RAPID --> R2[Core APIs]
+        RAPID --> R3[Quick Debug]
+        MASTER --> M1[Complete Setup]
+        MASTER --> M2[Deep Architecture]
+        MASTER --> M3[Iterative Development]
+        MASTER --> M4[Complete Validation]
+    end
+
+    subgraph "🔧 Specialized Workflows"
+        CREATE["/create-component/"]
+        API["/create-api-endpoint/"]
+        TEST["/write-tests/"]
+        DOC["/document-code/"]
+        PERF["/analyze-performance/"]
+        SEC["/review-security/"]
+        REFACTOR["/refactor-component/"]
+        BUNDLE["/optimize-bundle/"]
+    end
+
+    subgraph "🎯 Quality Gates"
+        QG1{"Performance > 70?"}
+        QG2{"Security Issues = 0?"}
+        QG3{"Test Coverage > 60%?"}
+        QG4{"Bundle Size < 2MB?"}
+    end
+
+    subgraph "📱 Task Manager App"
+        FRONTEND["React + TypeScript + Vite"]
+        BACKEND["Hono + Drizzle ORM"]
+        STATE["Zustand Store"]
+        UI["Tailwind + shadcn/ui"]
+        AUTH["Clerk Authentication"]
+        DB["SQLite/PostgreSQL"]
+    end
+
+    %% Main Flow
+    PM --> SI
+    ANALYZE --> SCORE
+    SCORE --> DECIDE
+
+    DECIDE -->|Complexity > 15| MASTER
+    DECIDE -->|Complexity ≤ 15| RAPID
+
+    MASTER --> CREATE
+    MASTER --> API
+    MASTER --> TEST
+
+    CREATE --> FRONTEND
+    API --> BACKEND
+    TEST --> QG3
+
+    MONITOR --> QG1
+    MONITOR --> QG2
+    MONITOR --> QG4
+
+    QG1 -->|No| PERF
+    QG2 -->|No| SEC
+    QG3 -->|No| TEST
+    QG4 -->|No| BUNDLE
+
+    PERF --> FRONTEND
+    SEC --> BACKEND
+    BUNDLE --> UI
+
+    %% Styles (Only work if renderer supports classDef in flowchart TB)
+    classDef aiManager fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+    classDef workflow fill:#f3e5f5,stroke:#4a148c,stroke-width:2px;
+    classDef component fill:#e8f5e8,stroke:#1b5e20,stroke-width:2px;
+    classDef qualityGate fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+
+    class PM,ANALYZE,DECIDE,MONITOR aiManager;
+    class SI,RAPID,MASTER,CREATE,API,TEST,DOC,PERF,SEC,REFACTOR,BUNDLE workflow;
+    class FRONTEND,BACKEND,STATE,UI,AUTH,DB component;
+    class QG1,QG2,QG3,QG4 qualityGate;

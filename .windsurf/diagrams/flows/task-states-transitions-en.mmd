@@ -1,0 +1,192 @@
+stateDiagram-v2
+    %% Task Manager - Task States and Transitions
+    
+    [*] --> Draft : Create new task
+    
+    state "📝 Draft" as Draft {
+        [*] --> Editing
+        Editing --> Validating : Complete fields
+        Validating --> Editing : Invalid fields
+        Validating --> Ready : Successful validation
+    }
+    
+    Draft --> Todo : Save task
+    Draft --> [*] : Cancel/Delete
+    
+    state "📋 To Do" as Todo {
+        [*] --> Pending
+        Pending --> Scheduled : Assign date
+        Scheduled --> Pending : Remove date
+        Pending --> Assigned : Assign user
+        Assigned --> Pending : Unassign
+    }
+    
+    Todo --> InProgress : Start work
+    Todo --> Blocked : Mark as blocked
+    Todo --> Draft : Edit
+    Todo --> [*] : Delete
+    
+    state "🔄 In Progress" as InProgress {
+        [*] --> Working
+        Working --> Paused : Pause
+        Paused --> Working : Resume
+        Working --> Review : Request review
+        Review --> Working : Requires changes
+    }
+    
+    InProgress --> Completed : Complete
+    InProgress --> Blocked : Block
+    InProgress --> Todo : Return to pending
+    
+    state "🚫 Blocked" as Blocked {
+        [*] --> WaitingDependency
+        WaitingDependency --> WaitingResource
+        WaitingResource --> WaitingApproval
+        WaitingApproval --> WaitingDependency
+        
+        note right of WaitingDependency : Waiting for other tasks
+        note right of WaitingResource : Lack of resources
+        note right of WaitingApproval : Waiting for approval
+    }
+    
+    Blocked --> Todo : Unblock
+    Blocked --> InProgress : Resolve and continue
+    Blocked --> [*] : Cancel
+    
+    state "✅ Completed" as Completed {
+        [*] --> Done
+        Done --> Verified : Verify quality
+        Verified --> Done : Re-verify
+        Verified --> Archived : Archive
+        
+        note right of Done : Work finished
+        note right of Verified : Quality confirmed
+        note right of Archived : Permanently archived
+    }
+    
+    Completed --> InProgress : Reopen
+    Completed --> [*] : Delete permanently
+    
+    %% Special states for subtasks
+    state "🔗 Subtask" as Subtask {
+        state "Dependent" as Dependent
+        state "Independent" as Independent
+        
+        [*] --> Independent
+        Independent --> Dependent : Create dependency
+        Dependent --> Independent : Remove dependency
+    }
+    
+    %% Priority states (parallel)
+    state "⚡ Priority" as Priority {
+        state "Low" as Low
+        state "Medium" as Medium  
+        state "High" as High
+        state "Critical" as Critical
+        
+        [*] --> Medium
+        Low --> Medium : Increase
+        Medium --> High : Increase
+        High --> Critical : Urgent
+        Critical --> High : Reduce
+        High --> Medium : Reduce
+        Medium --> Low : Reduce
+    }
+    
+    %% Category states (parallel)
+    state "🏷️ Category" as Category {
+        state "Personal" as Personal
+        state "Work" as Work
+        state "Project" as Project
+        state "Maintenance" as Maintenance
+        
+        [*] --> Personal
+        Personal --> Work : Change context
+        Work --> Project : Assign to project
+        Project --> Maintenance : Maintenance task
+        Maintenance --> Personal : Return to personal
+    }
+    
+    %% Time events
+    state "⏰ Time Events" as TimeEvents {
+        state "Overdue" as Overdue
+        state "Due Soon" as DueSoon
+        state "On Time" as OnTime
+        
+        OnTime --> DueSoon : Approaching deadline
+        DueSoon --> Overdue : Past deadline
+        Overdue --> OnTime : Extend date
+    }
+    
+    %% Automatic time transitions
+    Todo --> TimeEvents : Automatic monitoring
+    InProgress --> TimeEvents : Automatic monitoring
+    Blocked --> TimeEvents : Automatic monitoring
+    
+    %% Notification transitions
+    state "🔔 Notifications" as Notifications {
+        state "Reminder" as Reminder
+        state "Alert" as Alert
+        state "Escalation" as Escalation
+        
+        [*] --> Reminder
+        Reminder --> Alert : No action
+        Alert --> Escalation : Critical
+        Escalation --> [*] : Resolved
+    }
+    
+    DueSoon --> Notifications : Activate reminder
+    Overdue --> Notifications : Activate alert
+    Critical --> Notifications : Activate escalation
+    
+    %% Collaboration states
+    state "👥 Collaboration" as Collaboration {
+        state "Individual" as Solo
+        state "Shared" as Shared
+        state "Delegated" as Delegated
+        state "Under Review" as UnderReview
+        
+        [*] --> Solo
+        Solo --> Shared : Share
+        Shared --> Delegated : Delegate
+        Delegated --> UnderReview : Send for review
+        UnderReview --> Solo : Approve
+        UnderReview --> Shared : Requires changes
+    }
+    
+    %% Integration with main states
+    Todo --> Collaboration : Configure collaboration
+    InProgress --> Collaboration : Change collaboration mode
+    
+    %% Synchronization states
+    state "🔄 Synchronization" as Sync {
+        state "Local Only" as LocalOnly
+        state "Syncing" as Syncing
+        state "Synced" as Synced
+        state "Conflict" as Conflict
+        
+        [*] --> LocalOnly
+        LocalOnly --> Syncing : Start sync
+        Syncing --> Synced : Success
+        Syncing --> Conflict : Error
+        Conflict --> Syncing : Resolve
+        Synced --> LocalOnly : Work offline
+    }
+    
+    %% All tasks go through synchronization
+    Draft --> Sync : Auto-sync
+    Todo --> Sync : Auto-sync
+    InProgress --> Sync : Auto-sync
+    Completed --> Sync : Auto-sync
+    
+    %% Additional notes
+    note top of Draft : Initial state for new tasks
+    note top of Todo : Default state after creation
+    note top of InProgress : Active work state
+    note top of Completed : Successful final state
+    note top of Blocked : Temporary impediment state
+    
+    %% Legend of colors and symbols
+    note bottom of [*] : 📝 Draft → 📋 To Do → 🔄 In Progress → ✅ Completed
+    note bottom of [*] : 🚫 Blocked (temporary state)
+    note bottom of [*] : ⚡ Priority | 🏷️ Category | ⏰ Time | 🔔 Notifications

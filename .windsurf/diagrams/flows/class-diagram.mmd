@@ -1,0 +1,93 @@
+classDiagram
+    %% Enums
+    class UserRole {
+        <<enumeration>>
+        ADMIN
+        USER
+    }
+
+    class ReportType {
+        <<enumeration>>
+        CAMPAIGN_ANALYSIS
+        PERFORMANCE_SUMMARY
+        CUSTOM_REPORT
+    }
+
+    %% Main Classes
+    class User {
+        +id: UUID
+        +clerk_user_id: String
+        +email: String
+        +first_name: String
+        +last_name: String
+        +role: UserRole
+        +organization_id: UUID
+        +created_at: DateTime
+        +last_login: DateTime
+        +is_active: Boolean
+        +updateProfile() Boolean
+    }
+
+    class Organization {
+        +id: UUID
+        +name: String
+        +domain: String
+        +created_at: DateTime
+        +updated_at: DateTime
+    }
+
+    class Report {
+        +id: UUID
+        +title: String
+        +notion_url: String
+        +domain: String
+        +ai_analysis: JSON
+        +organization_id: UUID
+        +created_at: DateTime
+        +updated_at: DateTime
+        +generatePDF() File
+        +exportData(format: String) File
+    }
+
+    class UserReport {
+        +user_id: UUID
+        +report_id: UUID
+        +assigned_at: DateTime
+    }
+
+    class AIAnalysis {
+        +id: UUID
+        +report_id: UUID
+        +analysis_data: JSON
+        +created_at: DateTime
+        +updated_at: DateTime
+        +analyzeDomain(domain: String) JSON
+    }
+
+    class AuditLog {
+        +id: UUID
+        +user_id: UUID
+        +action: String
+        +entity_type: String
+        +entity_id: UUID
+        +old_values: JSON
+        +new_values: JSON
+        +created_at: DateTime
+        +ip_address: String
+    }
+
+    %% Relationships
+    Organization "1" *-- "*" User
+    Organization "1" *-- "*" Report
+    User "1" *-- "*" UserReport
+    Report "1" *-- "*" UserReport
+    Report "1" *-- "1" AIAnalysis
+    User "1" *-- "*" AuditLog
+
+    %% Row-Level Security Annotations
+    note for Organization "RLS: Users can only access their own organization's data"
+    note for Report "RLS: Users can only access reports from their organization"
+    note for User "RLS: Users can only access users from their organization"
+    note for UserReport "RLS: Users can only see their own report assignments"
+    note for AIAnalysis "RLS: Users can only access analysis for their reports"
+    note for AuditLog "RLS: Admins can access all logs, users see only their own"

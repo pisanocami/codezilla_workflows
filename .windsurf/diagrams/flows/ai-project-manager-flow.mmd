@@ -1,0 +1,113 @@
+flowchart TD
+    START(["Usuario: 'Crear app de tareas'"]) --> INPUT[📝 Input Processing]
+    INPUT --> INIT[🚀 Inicialización]
+    INIT --> LOG[📊 Sistema de Logging]
+    LOG --> INTEL[🧠 Strategic Intelligence]
+
+    subgraph "Phase 1: Strategic Intelligence"
+        INTEL --> MARKET[🔍 Análisis de Mercado]
+        MARKET --> COMP[🏢 Investigación Competidores]
+        COMP --> PRICE[💰 Análisis de Precios]
+        PRICE --> GAPS[🎯 Identificación de Gaps]
+        GAPS --> CALC[🧮 Cálculo Complexity Score]
+    end
+
+    CALC --> DECISION{🤔 Decisión de Path}
+
+    subgraph "Complexity Scoring"
+        FEATURES["Features Count × 2"] --> TOTAL["Total Score"]
+        INTEGRATIONS["Integrations × 3"] --> TOTAL
+        UI_REQ["UI Requirements × 2"] --> TOTAL
+        BACKEND["Backend Complexity × 4"] --> TOTAL
+    end
+
+    TOTAL --> DECISION
+
+    DECISION -->|Score > 15 OR Timeline > 72h| MASTER_PATH[🎯 Master Path]
+    DECISION -->|Score ≤ 15 AND Timeline ≤ 72h| RAPID_PATH[⚡ Rapid Path]
+
+    subgraph "Master Path Workflow Chain"
+        MASTER_PATH --> M1["📋 /vibe-coder-master"]
+        M1 --> M2["🏗️ /generar-tipos"]
+        M2 --> M3["🧩 /crear-componente × 5-10"]
+        M3 --> M4["🔌 /crear-endpoint-api × 3-8"]
+        M4 --> M5["🧪 /escribir-prueba × 3-5"]
+        M5 --> M6["📚 /documentar-codigo"]
+        M6 --> M7["🔒 /revisar-seguridad"]
+        M7 --> M8["⚡ /optimizar-bundle"]
+        M8 --> M9["🤖 /agent - Análisis técnico"]
+        M9 --> M10["✨ /mejorar-ux-ui"]
+    end
+
+    subgraph "Rapid Path Workflow Chain"
+        RAPID_PATH --> R1["⚡ /vibe-coder-rapid"]
+        R1 --> R2["🧩 /crear-componente × 2-4"]
+        R2 --> R3["🔌 /crear-endpoint-api × 1-3"]
+        R3 --> R4["🐛 /websitedebug"]
+        R4 --> R5["📊 /analizar-performance"]
+    end
+
+    M10 --> MONITOR[🔍 Monitoreo Continuo]
+    R5 --> MONITOR
+
+    subgraph "Quality Gates (Auto-triggered)"
+        QG1["Performance < 70?"] -->|Yes| QG_PERF["/analizar-performance"]
+        QG2["Security Issues > 0?"] -->|Yes| QG_SEC["/revisar-seguridad"]
+        QG3["Bundle > 2MB?"] -->|Yes| QG_BUNDLE["/optimizar-bundle"]
+        QG4["Component > 200 lines?"] -->|Yes| QG_REFACTOR["/refactor-componente"]
+        QG5["Test Coverage < 60%?"] -->|Yes| QG_TEST["/escribir-prueba"]
+    end
+
+    MONITOR --> QG1
+    MONITOR --> QG2
+    MONITOR --> QG3
+    MONITOR --> QG4
+    MONITOR --> QG5
+
+    subgraph "Error Recovery Workflows"
+        ERR1["Console Errors"] --> ERR_DEBUG["/browserdebug"]
+        ERR2["UI/UX Issues"] --> ERR_UX["/mejorar-ux-ui"]
+        ERR3["Performance Problems"] --> ERR_PERF["/analizar-performance"]
+        ERR4["API Issues"] --> ERR_API["/analizar-endpoints"]
+    end
+
+    MONITOR --> ERR1
+    MONITOR --> ERR2
+    MONITOR --> ERR3
+    MONITOR --> ERR4
+
+    QG_PERF --> SUCCESS[🎉 Success Metrics]
+    QG_SEC --> SUCCESS
+    QG_BUNDLE --> SUCCESS
+    QG_REFACTOR --> SUCCESS
+    QG_TEST --> SUCCESS
+
+    ERR_DEBUG --> SUCCESS
+    ERR_UX --> SUCCESS
+    ERR_PERF --> SUCCESS
+    ERR_API --> SUCCESS
+
+    SUCCESS --> METRICS[📊 Métricas Finales]
+
+    subgraph "Success Tracking"
+        METRICS --> FEAT["Feature Completion Rate"]
+        METRICS --> PERF_SCORE["Performance Scores"]
+        METRICS --> SEC_AUDIT["Security Audit Results"]
+        METRICS --> TEST_COV["Test Coverage %"]
+        METRICS --> BUNDLE_SIZE["Bundle Size"]
+        METRICS --> UX_SCORE["User Experience Score"]
+    end
+
+    FEAT --> COMPLETE[✅ App Completa]
+    PERF_SCORE --> COMPLETE
+    SEC_AUDIT --> COMPLETE
+    TEST_COV --> COMPLETE
+    BUNDLE_SIZE --> COMPLETE
+    UX_SCORE --> COMPLETE
+
+    subgraph "Control Commands"
+        PAUSE["⏸️ PAUSE"]
+        SKIP["⏭️ SKIP"]
+        FORCE["⚡ FORCE"]
+        STATUS["📊 STATUS"]
+    end

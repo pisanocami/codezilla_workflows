@@ -1,0 +1,47 @@
+---
+title: Force Of Nature Portal - Activity Diagram
+---
+
+flowchart TD
+    A[Start] --> B[User visits portal]
+    B --> C{User authenticated?}
+    
+    C -->|yes| D[Access Dashboard]
+    D --> E[View campaign metrics]
+    E --> F[[Parallel Processes]]
+    
+    F --> G[Manage campaigns]
+    F --> H[Generate reports]
+    F --> I[Search content]
+    
+    C -->|no| J{Existing user?}
+    
+    J -->|yes| K[Navigate to login]
+    K --> L[Enter credentials]
+    L --> M{Valid credentials?}
+    M -->|yes| N[Redirect to dashboard]
+    M -->|no| O[Show error message]
+    O --> P[Offer password reset]
+    
+    J -->|no| Q[Navigate to signup]
+    Q --> R[Fill registration form]
+    R --> S{Valid form data?}
+    S -->|yes| T[Create account]
+    T --> U[Send welcome email]
+    U --> V[Redirect to dashboard]
+    S -->|no| W[Show validation errors]
+    
+    V --> X{Need help?}
+    N --> X
+    
+    X -->|yes| Y[Visit Help Center]
+    Y --> Z[Search knowledge base]
+    Z --> AA{Solution found?}
+    AA -->|yes| AB[Problem resolved]
+    AA -->|no| AC[Submit support ticket]
+    AC --> AD[Receive confirmation]
+    AD --> AE[Wait for agent response]
+    
+    X -->|no| AF[Stop]
+    AB --> AF
+    AE --> AF

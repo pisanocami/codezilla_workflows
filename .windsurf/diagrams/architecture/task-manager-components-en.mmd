@@ -1,0 +1,200 @@
+flowchart TB
+    %% Task Manager App - Component Architecture
+
+    %% Frontend Layer
+    subgraph "🎨 Frontend Layer (React + TypeScript)"
+        %% UI Components
+        subgraph UI_Components["📱 UI Components"]
+            HEADER["Header Component"]
+            SIDEBAR["Sidebar Navigation"]
+            TASKBOARD["Task Board"]
+            TASKCARD["Task Card"]
+            TASKFORM["Task Form"]
+            MODAL["Modal Dialog"]
+            FILTER["Filter Panel"]
+            SEARCH["Search Bar"]
+        end
+
+        %% Feature Components
+        subgraph Feature_Components["🎯 Feature Components"]
+            DASHBOARD["Dashboard View"]
+            KANBAN["Kanban Board"]
+            LISTVIEW["List View"]
+            CALENDAR["Calendar View"]
+            ANALYTICS["Analytics Panel"]
+            SETTINGS["Settings Panel"]
+        end
+
+        %% Utility Components
+        subgraph Utility_Components["🔧 Utility Components"]
+            LOADER["Loading Spinner"]
+            TOAST["Toast Notifications"]
+            CONFIRM["Confirmation Dialog"]
+            TOOLTIP["Tooltip"]
+            DROPDOWN["Dropdown Menu"]
+        end
+    end
+
+    %% State Management Layer
+    subgraph "🏪 State Management (Zustand)"
+        STORE["Task Store"]
+        TASKS["Tasks State"]
+        PROJECTS["Projects State"]
+        FILTERS["Filters State"]
+        UI["UI State"]
+        STORE --> TASKS
+        STORE --> PROJECTS
+        STORE --> FILTERS
+        STORE --> UI
+
+        ACTIONS["Store Actions"]
+        ADD_TASK["addTask"]
+        UPDATE_TASK["updateTask"]
+        DELETE_TASK["deleteTask"]
+        SET_FILTER["setFilter"]
+        SET_SORT["setSort"]
+        ACTIONS --> ADD_TASK
+        ACTIONS --> UPDATE_TASK
+        ACTIONS --> DELETE_TASK
+        ACTIONS --> SET_FILTER
+        ACTIONS --> SET_SORT
+    end
+
+    %% API Layer
+    subgraph "🔌 API Layer"
+        API_CLIENT["API Client"]
+        TASK_API["Task API"]
+        PROJECT_API["Project API"]
+        USER_API["User API"]
+        AUTH_API["Auth API"]
+        API_CLIENT --> TASK_API
+        API_CLIENT --> PROJECT_API
+        API_CLIENT --> USER_API
+        API_CLIENT --> AUTH_API
+    end
+
+    %% Backend Layer
+    subgraph "🖥️ Backend Layer (Hono + TypeScript)"
+        %% Routes
+        subgraph Routes["🛣️ Routes"]
+            TASK_ROUTES["/api/tasks"]
+            PROJECT_ROUTES["/api/projects"]
+            USER_ROUTES["/api/users"]
+            AUTH_ROUTES["/api/auth"]
+        end
+
+        %% Controllers
+        subgraph Controllers["🎮 Controllers"]
+            TASK_CTRL["Task Controller"]
+            PROJECT_CTRL["Project Controller"]
+            USER_CTRL["User Controller"]
+            AUTH_CTRL["Auth Controller"]
+        end
+
+        %% Middleware
+        subgraph Middleware["🔒 Middleware"]
+            AUTH_MW["Auth Middleware"]
+            CORS_MW["CORS Middleware"]
+            LOGGER_MW["Logger Middleware"]
+            ERROR_MW["Error Handler"]
+        end
+    end
+
+    %% Data Layer
+    subgraph "🗄️ Data Layer"
+        ORM["Drizzle ORM"]
+        SCHEMA["Database Schema"]
+
+        %% Tables
+        subgraph Tables["📊 Tables"]
+            TASKS_TABLE["(tasks)"]
+            PROJECTS_TABLE["(projects)"]
+            USERS_TABLE["(users)"]
+            SUBTASKS_TABLE["(subtasks)"]
+            TAGS_TABLE["(tags)"]
+        end
+    end
+
+    %% Authentication Layer
+    subgraph "🔐 Authentication (Clerk)"
+        CLERK["Clerk Auth"]
+        JWT["JWT Tokens"]
+        USER_MGMT["User Management"]
+        SESSIONS["Session Management"]
+        CLERK --> JWT
+        CLERK --> USER_MGMT
+        CLERK --> SESSIONS
+    end
+
+    %% Styling Layer
+    subgraph "🎨 Styling System"
+        TAILWIND["Tailwind CSS"]
+        SHADCN["shadcn/ui Components"]
+        THEMES["Dark/Light Themes"]
+        RESPONSIVE["Responsive Design"]
+    end
+
+    %% Component Connections
+    DASHBOARD --> TASKBOARD
+    DASHBOARD --> ANALYTICS
+    TASKBOARD --> TASKCARD
+    TASKFORM --> MODAL
+    FILTER --> SEARCH
+
+    %% State Connections
+    TASKBOARD --> STORE
+    TASKFORM --> ACTIONS
+    FILTER --> ACTIONS
+    KANBAN --> STORE
+    LISTVIEW --> STORE
+
+    %% API Connections
+    ACTIONS --> API_CLIENT
+    API_CLIENT --> TASK_ROUTES
+    API_CLIENT --> PROJECT_ROUTES
+
+    %% Backend Connections
+    TASK_ROUTES --> TASK_CTRL
+    PROJECT_ROUTES --> PROJECT_CTRL
+    AUTH_ROUTES --> AUTH_CTRL
+
+    %% Middleware Flow
+    TASK_ROUTES --> AUTH_MW
+    PROJECT_ROUTES --> AUTH_MW
+    AUTH_MW --> CLERK
+
+    %% Data Connections
+    TASK_CTRL --> ORM
+    PROJECT_CTRL --> ORM
+    ORM --> TASKS_TABLE
+    ORM --> PROJECTS_TABLE
+    ORM --> USERS_TABLE
+
+    %% Styling Connections
+    TASKCARD --> SHADCN
+    MODAL --> SHADCN
+    HEADER --> TAILWIND
+    SIDEBAR --> THEMES
+
+    %% Data Flow
+    TASKS_TABLE -.->|Read| TASK_CTRL
+    TASK_CTRL -.->|Response| API_CLIENT
+    API_CLIENT -.->|Update| STORE
+    STORE -.->|Render| TASKBOARD
+
+    %% Styles (only work if renderer supports classDef/class properly)
+    classDef frontend fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    classDef state fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef api fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px
+    classDef backend fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
+    classDef data fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    classDef auth fill:#e0f2f1,stroke:#00695c,stroke-width:2px
+    classDef styling fill:#f1f8e9,stroke:#558b2f,stroke-width:2px
+
+    class HEADER,SIDEBAR,TASKBOARD,TASKCARD,TASKFORM,MODAL,FILTER,SEARCH,DASHBOARD,KANBAN,LISTVIEW,CALENDAR,ANALYTICS,SETTINGS,LOADER,TOAST,CONFIRM,TOOLTIP,DROPDOWN frontend
+    class STORE,TASKS,PROJECTS,FILTERS,UI,ACTIONS,ADD_TASK,UPDATE_TASK,DELETE_TASK,SET_FILTER,SET_SORT state
+    class API_CLIENT,TASK_API,PROJECT_API,USER_API,AUTH_API api
+    class TASK_ROUTES,PROJECT_ROUTES,USER_ROUTES,AUTH_ROUTES,TASK_CTRL,PROJECT_CTRL,USER_CTRL,AUTH_CTRL,AUTH_MW,CORS_MW,LOGGER_MW,ERROR_MW backend
+    class ORM,SCHEMA,TASKS_TABLE,PROJECTS_TABLE,USERS_TABLE,SUBTASKS_TABLE,TAGS_TABLE data
+    class CLERK,JWT,USER_MGMT,SESSIONS auth
+    class TAILWIND,SHADCN,THEMES,RESPONSIVE styling

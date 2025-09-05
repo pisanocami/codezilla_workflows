@@ -1,0 +1,110 @@
+flowchart TD
+    %% How to create an app in 3 days - Super simple explanation
+    
+    IDEA["💡 You have an idea<br/>Example: 'I want to organize my tasks'"]
+    
+    IDEA --> TELL["🗣️ You tell the system<br/>Just with normal words"]
+    
+    TELL --> THINK["🤖 The system thinks<br/>What do you need exactly?"]
+    
+    THINK --> COMPARE["🔍 Searches similar apps<br/>What already exists?<br/>What's missing?"]
+    
+    COMPARE --> CHOOSE{"🎯 Your app will be..."}
+    
+    CHOOSE -->|Simple| SIMPLE["⚡ Quick Version<br/>1-2 days<br/>The basics you need"]
+    
+    CHOOSE -->|Complete| FULL["🚀 Full Version<br/>2-3 days<br/>With all features"]
+    
+    %% Simple Version
+    SIMPLE --> S1["📱 Creates the screens"]
+    S1 --> S2["💾 Connects the database"]
+    S2 --> S3["✅ Tests it works"]
+    S3 --> SIMPLE_DONE["🎉 App ready!<br/>Perfect to get started"]
+    
+    %% Full Version
+    FULL --> F1["🏗️ Plans everything"]
+    F1 --> F2["📱 Creates all screens"]
+    F2 --> F3["👤 Adds users and security"]
+    F3 --> F4["⚡ Makes it super fast"]
+    F4 --> F5["🧪 Tests everything"]
+    F5 --> F6["📖 Creates the manual"]
+    F6 --> FULL_DONE["🚀 Professional app!<br/>Ready for the world"]
+    
+    %% Automatic guardian
+    GUARDIAN["👮‍♂️ Automatic Guardian<br/>Watches that everything's fine"]
+    
+    S2 -.-> GUARDIAN
+    F3 -.-> GUARDIAN
+    
+    GUARDIAN -.->|If something fails| FIX["🔧 Fixes itself<br/>Without you knowing"]
+    
+    %% Final result
+    SIMPLE_DONE --> RESULT["🎁 Your app works on:<br/>📱 Phones<br/>💻 Computers<br/>🌐 Internet"]
+    FULL_DONE --> RESULT
+    
+    %% What's included
+    subgraph INCLUDES["📦 What you receive"]
+        I1["📱 Your working app"]
+        I2["🔐 Security included"]
+        I3["📊 See how people use it"]
+        I4["📖 Easy manual"]
+        I5["🆘 Automatic support"]
+    end
+    
+    RESULT --> INCLUDES
+    
+    %% Simple comparison
+    subgraph VS["⚖️ Before vs Now"]
+        BEFORE["😰 Before:<br/>• Hire programmers<br/>• Wait months<br/>• Spend lots of money<br/>• Many headaches"]
+        
+        NOW["😊 Now:<br/>• Just describe your idea<br/>• Wait days<br/>• Fair price<br/>• Everything automatic"]
+    end
+    
+    %% Ideas you can create
+    subgraph IDEAS["💭 Ideas you can make real"]
+        ID1["📝 Smart task list"]
+        ID2["💰 Personal expense tracker"]
+        ID3["🏃‍♂️ Exercise tracker"]
+        ID4["📚 Book organizer"]
+        ID5["🍽️ Meal planner"]
+        ID6["🎯 Goal tracker"]
+        ID7["📅 Event organizer"]
+        ID8["🛒 Smart shopping list"]
+    end
+    
+    IDEA -.->|"Examples"| IDEAS
+    
+    %% Step by step process
+    subgraph STEPS["🪜 Super easy steps"]
+        STEP1["1️⃣ Describe your idea<br/>'I want an app that...'"]
+        STEP2["2️⃣ The system works<br/>(You do nothing)"]
+        STEP3["3️⃣ Get your app<br/>Ready to use!"]
+    end
+    
+    %% Why it's great
+    subgraph WHY["⭐ Why is it amazing?"]
+        W1["🚀 Super fast<br/>Days, not months"]
+        W2["🧠 Intelligent<br/>Learns by itself"]
+        W3["💰 Cheap<br/>Won't break your budget"]
+        W4["🔧 No maintenance<br/>Takes care of itself"]
+        W5["📈 Improves itself<br/>Better every day"]
+    end
+    
+    RESULT --> WHY
+    
+    %% Friendly styles
+    classDef idea fill:#fff2cc,stroke:#d6b656,stroke-width:3px
+    classDef process fill:#d5e8d4,stroke:#82b366,stroke-width:2px
+    classDef decision fill:#ffe6cc,stroke:#d79b00,stroke-width:2px
+    classDef simple fill:#e1d5e7,stroke:#9673a6,stroke-width:2px
+    classDef complete fill:#dae8fc,stroke:#6c8ebf,stroke-width:2px
+    classDef result fill:#f8cecc,stroke:#b85450,stroke-width:3px
+    classDef benefit fill:#d4edda,stroke:#28a745,stroke-width:2px
+    
+    class IDEA idea
+    class TELL,THINK,COMPARE process
+    class CHOOSE decision
+    class SIMPLE,S1,S2,S3 simple
+    class FULL,F1,F2,F3,F4,F5,F6 complete
+    class SIMPLE_DONE,FULL_DONE,RESULT result
+    class W1,W2,W3,W4,W5 benefit

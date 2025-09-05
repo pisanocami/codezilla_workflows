@@ -1,0 +1,74 @@
+---
+title: Force Of Nature Portal - Use Case Diagram
+---
+
+flowchart TD
+    %% Actors
+    Visitor[("Visitor User")]
+    User[("Registered User")]
+    Admin[("Administrator")]
+    Support[("Support Team")]
+    
+    %% Public Access
+    subgraph Public_Access["Public Access"]
+        direction TB
+        A1[View Landing Page]
+        A2[Register Account]
+        A3[Login]
+        A4[View Terms & Privacy]
+        A5[Browse Help Center]
+        A6[Contact Support]
+    end
+    
+    %% Authenticated Features
+    subgraph Authenticated_Features["Authenticated Features"]
+        direction TB
+        B1[Access Dashboard]
+        B2[View Campaigns]
+        B3[Manage Campaign Details]
+        B4[Generate Reports]
+        B5[Search Portal Content]
+        B6[Update Profile]
+        B7[Access Help Articles]
+        B8[Submit Support Tickets]
+        B9[Reset Password]
+    end
+    
+    %% Administrative Functions
+    subgraph Administrative_Functions["Administrative Functions"]
+        direction TB
+        C1[Manage Users]
+        C2[Configure System Settings]
+        C3[Assign User Roles]
+        C4[View Analytics]
+        C5[Moderate Content]
+        C6[Handle Support Escalations]
+    end
+    
+    %% Support Operations
+    subgraph Support_Operations["Support Operations"]
+        direction TB
+        D1[Respond to Tickets]
+        D2[Update Knowledge Base]
+        D3[Escalate Complex Issues]
+    end
+    
+    %% Actor connections
+    Visitor --> A1 & A2 & A3 & A4 & A5 & A6
+    User --> B1 & B2 & B3 & B4 & B5 & B6 & B7 & B8 & B9
+    Admin --> C1 & C2 & C3 & C4 & C5 & C6
+    Support --> D1 & D2 & D3
+    
+    %% Relationships between use cases
+    B8 --> D1
+    C6 --> D3
+    B7 -.-> D2
+    
+    %% Styling
+    classDef actor fill:#f9f,stroke:#333,stroke-width:2px,color:black
+    classDef useCase fill:#bbf,stroke:#333,stroke-width:1px,color:black
+    classDef package fill:#eee,stroke:#333,stroke-width:2px,stroke-dasharray: 5 5
+    
+    class Visitor,User,Admin,Support actor
+    class A1,A2,A3,A4,A5,A6,B1,B2,B3,B4,B5,B6,B7,B8,B9,C1,C2,C3,C4,C5,C6,D1,D2,D3 useCase
+    class Public_Access,Authenticated_Features,Administrative_Functions,Support_Operations package

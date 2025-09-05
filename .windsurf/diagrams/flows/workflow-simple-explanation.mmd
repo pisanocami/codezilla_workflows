@@ -1,0 +1,104 @@
+flowchart TD
+    %% Cómo funciona el Sistema de Creación Automática de Apps
+    %% Explicación simple para cualquier persona
+    
+    START["🙋‍♂️ Persona con una idea:<br/>'Quiero una app para organizar tareas'"] --> MAGIC["✨ Sistema Inteligente<br/>Analiza tu idea automáticamente"]
+    
+    MAGIC --> RESEARCH["🔍 Investigación Automática<br/>• ¿Qué apps similares existen?<br/>• ¿Cuánto cuestan?<br/>• ¿Qué les falta?"]
+    
+    RESEARCH --> DECISION{"🤔 ¿Qué tan compleja<br/>es tu idea?"}
+    
+    DECISION -->|"Idea Simple<br/>(Como una lista de tareas)"| FAST["⚡ Camino Rápido<br/>24-48 horas<br/>App básica pero funcional"]
+    
+    DECISION -->|"Idea Compleja<br/>(Con muchas funciones)"| COMPLETE["🎯 Camino Completo<br/>48-72 horas<br/>App profesional y robusta"]
+    
+    %% Camino Rápido
+    FAST --> F1["📱 Crear pantallas básicas"]
+    F1 --> F2["🔌 Conectar con base de datos"]
+    F2 --> F3["🧪 Probar que funcione"]
+    F3 --> FAST_RESULT["✅ App Lista<br/>Perfecta para probar tu idea"]
+    
+    %% Camino Completo
+    COMPLETE --> C1["🏗️ Diseñar arquitectura completa"]
+    C1 --> C2["📱 Crear todas las pantallas"]
+    C2 --> C3["🔐 Añadir seguridad y usuarios"]
+    C3 --> C4["⚡ Optimizar velocidad"]
+    C4 --> C5["🧪 Probar todo exhaustivamente"]
+    C5 --> C6["📚 Crear documentación"]
+    C6 --> COMPLETE_RESULT["🚀 App Profesional<br/>Lista para usar en serio"]
+    
+    %% Monitoreo automático
+    subgraph MONITORING["🔍 Vigilancia Automática (Funciona en segundo plano)"]
+        M1["¿Va lo suficientemente rápido?"]
+        M2["¿Es segura?"]
+        M3["¿Funciona bien?"]
+        M4["¿Es fácil de usar?"]
+    end
+    
+    F2 -.-> MONITORING
+    C3 -.-> MONITORING
+    
+    MONITORING -.->|"Si algo está mal"| FIX["🔧 Arreglo Automático<br/>El sistema se corrige solo"]
+    FIX -.-> MONITORING
+    
+    %% Resultados finales
+    FAST_RESULT --> FINAL["🎉 Tu App Está Lista<br/>Funciona en cualquier dispositivo<br/>Puedes empezar a usarla ya"]
+    COMPLETE_RESULT --> FINAL
+    
+    %% Lo que obtienes
+    subgraph WHAT_YOU_GET["🎁 Lo que recibes al final"]
+        G1["📱 App funcionando"]
+        G2["💻 Código fuente completo"]
+        G3["📖 Manual de uso"]
+        G4["🔒 Seguridad incluida"]
+        G5["📊 Estadísticas de uso"]
+    end
+    
+    FINAL --> WHAT_YOU_GET
+    
+    %% Ejemplos reales
+    subgraph EXAMPLES["💡 Ejemplos de lo que puedes crear"]
+        E1["📝 App de tareas personales"]
+        E2["💰 Control de gastos"]
+        E3["📚 Biblioteca personal"]
+        E4["🏃‍♂️ Seguimiento de ejercicios"]
+        E5["🍽️ Planificador de comidas"]
+        E6["📅 Organizador de eventos"]
+    end
+    
+    START -.->|"Ejemplos de ideas"| EXAMPLES
+    
+    %% Ventajas del sistema
+    subgraph BENEFITS["✨ ¿Por qué es genial?"]
+        B1["🚀 Súper rápido<br/>No esperas meses"]
+        B2["🧠 Inteligente<br/>Aprende de cada proyecto"]
+        B3["💰 Económico<br/>No pagas equipos costosos"]
+        B4["🔧 Se arregla solo<br/>Detecta y corrige errores"]
+        B5["📈 Mejora continua<br/>Siempre optimizando"]
+    end
+    
+    FINAL --> BENEFITS
+    
+    %% Proceso tradicional vs nuestro sistema
+    subgraph COMPARISON["⚖️ Método Tradicional vs Nuestro Sistema"]
+        TRAD["👥 Método Tradicional:<br/>• Contratar programadores ($$$$)<br/>• Esperar 3-6 meses<br/>• Muchas reuniones<br/>• Riesgo de errores<br/>• Mantenimiento costoso"]
+        
+        OUR["🤖 Nuestro Sistema:<br/>• Solo describes tu idea<br/>• Listo en 1-3 días<br/>• Cero reuniones<br/>• Calidad garantizada<br/>• Mantenimiento automático"]
+    end
+    
+    %% Estilos para hacer el diagrama más atractivo
+    classDef startStyle fill:#e8f5e8,stroke:#2e7d32,stroke-width:3px,color:#000
+    classDef processStyle fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#000
+    classDef decisionStyle fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#000
+    classDef fastStyle fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#000
+    classDef completeStyle fill:#e0f2f1,stroke:#00695c,stroke-width:2px,color:#000
+    classDef resultStyle fill:#fff8e1,stroke:#f57f17,stroke-width:3px,color:#000
+    classDef benefitStyle fill:#fce4ec,stroke:#c2185b,stroke-width:2px,color:#000
+    
+    class START startStyle
+    class MAGIC,RESEARCH processStyle
+    class DECISION decisionStyle
+    class FAST,F1,F2,F3 fastStyle
+    class COMPLETE,C1,C2,C3,C4,C5,C6 completeStyle
+    class FAST_RESULT,COMPLETE_RESULT,FINAL resultStyle
+    class B1,B2,B3,B4,B5 benefitStyle

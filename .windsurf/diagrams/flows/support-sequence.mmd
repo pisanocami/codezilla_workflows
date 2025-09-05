@@ -1,0 +1,40 @@
+---
+title: Support Ticket Management Flow - Sequence Diagram
+---
+
+sequenceDiagram
+    actor User
+    participant HelpCenter
+    participant SupportPortal
+    participant TicketSystem
+    participant Agent
+    participant EmailService
+    
+    User->>HelpCenter: Search for help
+    HelpCenter-->>User: Display search results
+    
+    alt Help Found
+        User->>HelpCenter: Read article
+        HelpCenter-->>User: Problem resolved
+    else Help Not Found
+        User->>SupportPortal: Create support ticket
+        SupportPortal->>TicketSystem: createTicket(subject, description, priority)
+        TicketSystem->>TicketSystem: assignToAgent()
+        TicketSystem->>EmailService: sendConfirmation(user.email)
+        EmailService-->>User: Ticket confirmation email
+        
+        TicketSystem->>Agent: notifyNewTicket()
+        Agent->>TicketSystem: reviewTicket()
+        Agent->>TicketSystem: addResponse(response)
+        TicketSystem->>EmailService: sendResponse(user.email, response)
+        EmailService-->>User: Response notification
+        
+        alt Issue Resolved
+            Agent->>TicketSystem: closeTicket()
+            TicketSystem->>EmailService: sendResolutionNotification(user.email)
+            EmailService-->>User: Resolution confirmation
+        else Escalation Needed
+            Agent->>TicketSystem: escalateTicket()
+            TicketSystem->>Agent: notifyEscalation()
+        end
+    end

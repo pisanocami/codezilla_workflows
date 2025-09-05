@@ -1,0 +1,187 @@
+graph LR
+    %% Workflow Master - Complete Data Flow
+    
+    subgraph "🎯 Input Layer"
+        USER_INPUT[👤 User: "Create task app"]
+        IDEA[💡 Initial Idea]
+        REQUIREMENTS[📋 Requirements]
+    end
+    
+    subgraph "🧠 Intelligence Layer"
+        SI_ENGINE[🔍 Strategic Intelligence Engine]
+        MARKET_DATA[📊 Market Data]
+        COMPETITOR_DATA[🏢 Competitor Data]
+        PRICING_DATA[💰 Pricing Data]
+        GAP_ANALYSIS[🎯 Gap Analysis]
+    end
+    
+    subgraph "⚡ Processing Layer"
+        COMPLEXITY_CALC[🧮 Complexity Calculator]
+        DECISION_ENGINE[🤔 Decision Engine]
+        PATH_SELECTOR[🛤️ Path Selector]
+        WORKFLOW_ORCHESTRATOR[🎼 Workflow Orchestrator]
+    end
+    
+    subgraph "🔄 Execution Layer"
+        MASTER_EXECUTOR[🎯 Master Path Executor]
+        RAPID_EXECUTOR[⚡ Rapid Path Executor]
+        PARALLEL_PROCESSOR[⚙️ Parallel Processor]
+        QUALITY_MONITOR[🔍 Quality Monitor]
+    end
+    
+    subgraph "🛠️ Workflow Pool"
+        WF_COMPONENT[/create-component]
+        WF_API[/create-api-endpoint]
+        WF_TEST[/write-tests]
+        WF_DOC[/document-code]
+        WF_PERF[/analyze-performance]
+        WF_SEC[/review-security]
+        WF_BUNDLE[/optimize-bundle]
+        WF_REFACTOR[/refactor-component]
+    end
+    
+    subgraph "📊 Monitoring Layer"
+        METRICS_COLLECTOR[📈 Metrics Collector]
+        PERFORMANCE_TRACKER[⚡ Performance Tracker]
+        SECURITY_SCANNER[🔒 Security Scanner]
+        QUALITY_GATES[🚪 Quality Gates]
+        ERROR_DETECTOR[🚨 Error Detector]
+    end
+    
+    subgraph "💾 Data Storage"
+        PROJECT_STATE[🗃️ Project State]
+        METRICS_DB[📊 Metrics Database]
+        LOGS_DB[📝 Logs Database]
+        CACHE_LAYER[⚡ Cache Layer]
+    end
+    
+    subgraph "🎨 Output Layer"
+        FRONTEND_CODE[⚛️ Frontend Code]
+        BACKEND_CODE[🖥️ Backend Code]
+        TESTS_CODE[🧪 Tests Code]
+        DOCUMENTATION[📚 Documentation]
+        DEPLOYMENT[🚀 Deployment]
+    end
+    
+    %% Main Data Flow
+    USER_INPUT --> IDEA
+    IDEA --> REQUIREMENTS
+    REQUIREMENTS --> SI_ENGINE
+    
+    %% Strategic Intelligence Flow
+    SI_ENGINE --> MARKET_DATA
+    SI_ENGINE --> COMPETITOR_DATA
+    SI_ENGINE --> PRICING_DATA
+    MARKET_DATA --> GAP_ANALYSIS
+    COMPETITOR_DATA --> GAP_ANALYSIS
+    PRICING_DATA --> GAP_ANALYSIS
+    
+    %% Processing Flow
+    GAP_ANALYSIS --> COMPLEXITY_CALC
+    COMPLEXITY_CALC --> DECISION_ENGINE
+    DECISION_ENGINE --> PATH_SELECTOR
+    PATH_SELECTOR --> WORKFLOW_ORCHESTRATOR
+    
+    %% Execution Branching
+    WORKFLOW_ORCHESTRATOR -->|Complexity > 15| MASTER_EXECUTOR
+    WORKFLOW_ORCHESTRATOR -->|Complexity ≤ 15| RAPID_EXECUTOR
+    
+    %% Parallel Workflow Execution
+    MASTER_EXECUTOR --> PARALLEL_PROCESSOR
+    RAPID_EXECUTOR --> PARALLEL_PROCESSOR
+    
+    PARALLEL_PROCESSOR --> WF_COMPONENT
+    PARALLEL_PROCESSOR --> WF_API
+    PARALLEL_PROCESSOR --> WF_TEST
+    PARALLEL_PROCESSOR --> WF_DOC
+    PARALLEL_PROCESSOR --> WF_PERF
+    PARALLEL_PROCESSOR --> WF_SEC
+    PARALLEL_PROCESSOR --> WF_BUNDLE
+    PARALLEL_PROCESSOR --> WF_REFACTOR
+    
+    %% Monitoring Flow
+    WF_COMPONENT --> METRICS_COLLECTOR
+    WF_API --> METRICS_COLLECTOR
+    WF_TEST --> PERFORMANCE_TRACKER
+    WF_PERF --> PERFORMANCE_TRACKER
+    WF_SEC --> SECURITY_SCANNER
+    
+    METRICS_COLLECTOR --> QUALITY_GATES
+    PERFORMANCE_TRACKER --> QUALITY_GATES
+    SECURITY_SCANNER --> QUALITY_GATES
+    QUALITY_GATES --> ERROR_DETECTOR
+    
+    %% Quality Feedback Loop
+    ERROR_DETECTOR -->|Errors detected| PARALLEL_PROCESSOR
+    QUALITY_GATES -->|Metrics OK| QUALITY_MONITOR
+    
+    %% Data Persistence
+    METRICS_COLLECTOR --> METRICS_DB
+    ERROR_DETECTOR --> LOGS_DB
+    WORKFLOW_ORCHESTRATOR --> PROJECT_STATE
+    PERFORMANCE_TRACKER --> CACHE_LAYER
+    
+    %% Output Generation
+    WF_COMPONENT --> FRONTEND_CODE
+    WF_API --> BACKEND_CODE
+    WF_TEST --> TESTS_CODE
+    WF_DOC --> DOCUMENTATION
+    QUALITY_MONITOR --> DEPLOYMENT
+    
+    %% Data Retrieval for Optimization
+    CACHE_LAYER -.->|Cache Hit| PARALLEL_PROCESSOR
+    PROJECT_STATE -.->|Current State| WORKFLOW_ORCHESTRATOR
+    METRICS_DB -.->|Historical Metrics| DECISION_ENGINE
+    LOGS_DB -.->|Error Logs| ERROR_DETECTOR
+    
+    %% Real-time Feedback
+    FRONTEND_CODE -.->|Feedback| QUALITY_MONITOR
+    BACKEND_CODE -.->|Feedback| QUALITY_MONITOR
+    TESTS_CODE -.->|Coverage| QUALITY_GATES
+    DEPLOYMENT -.->|Status| METRICS_COLLECTOR
+    
+    %% Success Metrics Flow
+    subgraph "🎉 Success Metrics"
+        FEATURE_COMPLETION[✅ Feature Completion]
+        PERFORMANCE_SCORE[⚡ Performance Score]
+        SECURITY_SCORE[🔒 Security Score]
+        TEST_COVERAGE[🧪 Test Coverage]
+        BUNDLE_SIZE[📦 Bundle Size]
+        UX_SCORE[✨ UX Score]
+    end
+    
+    QUALITY_MONITOR --> FEATURE_COMPLETION
+    PERFORMANCE_TRACKER --> PERFORMANCE_SCORE
+    SECURITY_SCANNER --> SECURITY_SCORE
+    WF_TEST --> TEST_COVERAGE
+    WF_BUNDLE --> BUNDLE_SIZE
+    FRONTEND_CODE --> UX_SCORE
+    
+    %% Final Output
+    FEATURE_COMPLETION --> FINAL_APP[🎯 Complete Task Manager App]
+    PERFORMANCE_SCORE --> FINAL_APP
+    SECURITY_SCORE --> FINAL_APP
+    TEST_COVERAGE --> FINAL_APP
+    BUNDLE_SIZE --> FINAL_APP
+    UX_SCORE --> FINAL_APP
+    
+    %% Styles
+    classDef input fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px
+    classDef intelligence fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    classDef processing fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef execution fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
+    classDef workflow fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    classDef monitoring fill:#e0f2f1,stroke:#00695c,stroke-width:2px
+    classDef storage fill:#f1f8e9,stroke:#558b2f,stroke-width:2px
+    classDef output fill:#e8eaf6,stroke:#3f51b5,stroke-width:2px
+    classDef success fill:#fff8e1,stroke:#f57f17,stroke-width:2px
+    
+    class USER_INPUT,IDEA,REQUIREMENTS input
+    class SI_ENGINE,MARKET_DATA,COMPETITOR_DATA,PRICING_DATA,GAP_ANALYSIS intelligence
+    class COMPLEXITY_CALC,DECISION_ENGINE,PATH_SELECTOR,WORKFLOW_ORCHESTRATOR processing
+    class MASTER_EXECUTOR,RAPID_EXECUTOR,PARALLEL_PROCESSOR,QUALITY_MONITOR execution
+    class WF_COMPONENT,WF_API,WF_TEST,WF_DOC,WF_PERF,WF_SEC,WF_BUNDLE,WF_REFACTOR workflow
+    class METRICS_COLLECTOR,PERFORMANCE_TRACKER,SECURITY_SCANNER,QUALITY_GATES,ERROR_DETECTOR monitoring
+    class PROJECT_STATE,METRICS_DB,LOGS_DB,CACHE_LAYER storage
+    class FRONTEND_CODE,BACKEND_CODE,TESTS_CODE,DOCUMENTATION,DEPLOYMENT output
+    class FEATURE_COMPLETION,PERFORMANCE_SCORE,SECURITY_SCORE,TEST_COVERAGE,BUNDLE_SIZE,UX_SCORE,FINAL_APP success

@@ -1,0 +1,110 @@
+flowchart TD
+    %% Cómo crear una app en 3 días - Explicación súper simple
+    
+    IDEA["💡 Tienes una idea<br/>Ejemplo: 'Quiero organizar mis tareas'"]
+    
+    IDEA --> TELL["🗣️ Se la cuentas al sistema<br/>Solo con palabras normales"]
+    
+    TELL --> THINK["🤖 El sistema piensa<br/>¿Qué necesitas exactamente?"]
+    
+    THINK --> COMPARE["🔍 Busca apps similares<br/>¿Qué existe ya?<br/>¿Qué les falta?"]
+    
+    COMPARE --> CHOOSE{"🎯 ¿Tu app será..."}
+    
+    CHOOSE -->|Sencilla| SIMPLE["⚡ Versión Rápida<br/>1-2 días<br/>Lo básico que necesitas"]
+    
+    CHOOSE -->|Completa| FULL["🚀 Versión Completa<br/>2-3 días<br/>Con todas las funciones"]
+    
+    %% Versión Simple
+    SIMPLE --> S1["📱 Crea las pantallas"]
+    S1 --> S2["💾 Conecta la base de datos"]
+    S2 --> S3["✅ Prueba que funcione"]
+    S3 --> SIMPLE_DONE["🎉 ¡App lista!<br/>Perfecta para empezar"]
+    
+    %% Versión Completa
+    FULL --> F1["🏗️ Planifica todo"]
+    F1 --> F2["📱 Crea todas las pantallas"]
+    F2 --> F3["👤 Añade usuarios y seguridad"]
+    F3 --> F4["⚡ La hace súper rápida"]
+    F4 --> F5["🧪 Prueba todo"]
+    F5 --> F6["📖 Crea el manual"]
+    F6 --> FULL_DONE["🚀 ¡App profesional!<br/>Lista para el mundo"]
+    
+    %% Vigilancia automática
+    GUARDIAN["👮‍♂️ Guardián Automático<br/>Vigila que todo esté bien"]
+    
+    S2 -.-> GUARDIAN
+    F3 -.-> GUARDIAN
+    
+    GUARDIAN -.->|Si algo falla| FIX["🔧 Se arregla solo<br/>Sin que te enteres"]
+    
+    %% Resultado final
+    SIMPLE_DONE --> RESULT["🎁 Tu app funciona en:<br/>📱 Teléfonos<br/>💻 Computadoras<br/>🌐 Internet"]
+    FULL_DONE --> RESULT
+    
+    %% Lo que incluye
+    subgraph INCLUDES["📦 Lo que recibes"]
+        I1["📱 Tu app funcionando"]
+        I2["🔐 Seguridad incluida"]
+        I3["📊 Ve cómo la usan"]
+        I4["📖 Manual fácil"]
+        I5["🆘 Soporte automático"]
+    end
+    
+    RESULT --> INCLUDES
+    
+    %% Comparación simple
+    subgraph VS["⚖️ Antes vs Ahora"]
+        BEFORE["😰 Antes:<br/>• Contratar programadores<br/>• Esperar meses<br/>• Gastar mucho dinero<br/>• Muchos dolores de cabeza"]
+        
+        NOW["😊 Ahora:<br/>• Solo describes tu idea<br/>• Esperar días<br/>• Precio justo<br/>• Todo automático"]
+    end
+    
+    %% Ideas que puedes crear
+    subgraph IDEAS["💭 Ideas que puedes hacer realidad"]
+        ID1["📝 Lista de tareas inteligente"]
+        ID2["💰 Control de gastos personal"]
+        ID3["🏃‍♂️ Seguir ejercicios"]
+        ID4["📚 Organizar libros"]
+        ID5["🍽️ Planear comidas"]
+        ID6["🎯 Seguir metas"]
+        ID7["📅 Organizar eventos"]
+        ID8["🛒 Lista de compras smart"]
+    end
+    
+    IDEA -.->|"Ejemplos"| IDEAS
+    
+    %% Proceso paso a paso
+    subgraph STEPS["🪜 Pasos súper fáciles"]
+        STEP1["1️⃣ Describe tu idea<br/>'Quiero una app que...'"]
+        STEP2["2️⃣ El sistema trabaja<br/>(Tú no haces nada)"]
+        STEP3["3️⃣ Recibes tu app<br/>¡Lista para usar!"]
+    end
+    
+    %% Por qué es genial
+    subgraph WHY["⭐ ¿Por qué es increíble?"]
+        W1["🚀 Súper rápido<br/>Días, no meses"]
+        W2["🧠 Inteligente<br/>Aprende solo"]
+        W3["💰 Barato<br/>No rompe tu bolsillo"]
+        W4["🔧 Sin mantenimiento<br/>Se cuida solo"]
+        W5["📈 Mejora solo<br/>Cada día mejor"]
+    end
+    
+    RESULT --> WHY
+    
+    %% Estilos amigables
+    classDef idea fill:#fff2cc,stroke:#d6b656,stroke-width:3px
+    classDef process fill:#d5e8d4,stroke:#82b366,stroke-width:2px
+    classDef decision fill:#ffe6cc,stroke:#d79b00,stroke-width:2px
+    classDef simple fill:#e1d5e7,stroke:#9673a6,stroke-width:2px
+    classDef complete fill:#dae8fc,stroke:#6c8ebf,stroke-width:2px
+    classDef result fill:#f8cecc,stroke:#b85450,stroke-width:3px
+    classDef benefit fill:#d4edda,stroke:#28a745,stroke-width:2px
+    
+    class IDEA idea
+    class TELL,THINK,COMPARE process
+    class CHOOSE decision
+    class SIMPLE,S1,S2,S3 simple
+    class FULL,F1,F2,F3,F4,F5,F6 complete
+    class SIMPLE_DONE,FULL_DONE,RESULT result
+    class W1,W2,W3,W4,W5 benefit
