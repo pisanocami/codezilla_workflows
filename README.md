@@ -250,30 +250,44 @@ Remember when Blockbuster executives laughed at Netflix? That's you right now, l
 *Narrator: They weren't.*
 
 ```mermaid
-graph TD
-    subgraph TRADITIONAL["👥 THE OLD WAY (RIP 1970-2024)"]
-        T1["💡 You have an idea"] --> T2["📞 Find developers<br/>💰 $5,000-$50,000<br/>⏰ 2-3 months search"]
-        T2 --> T3["📅 Endless meetings<br/>🤯 Miscommunication<br/>📄 100-page specs"]
-        T3 --> T4["🏗️ Development hell<br/>⏳ 3-6 months<br/>😰 Constant delays"]
-        T4 --> T5["🐛 Bug hunting season<br/>🔄 Fix one, create three<br/>💸 Budget overruns"]
-        T5 --> T6["🧪 Testing nightmare<br/>⏰ More weeks<br/>🤞 Hope it works"]
-        T6 --> T7["🚀 Launch anxiety<br/>💀 Production fires<br/>😭 3 AM emergency calls"]
-        T7 --> T8["💸 Maintenance hell<br/>💰 Monthly costs<br/>🔄 Never-ending cycle"]
+flowchart LR
+    subgraph OLD[" 💀 TRADITIONAL DEVELOPMENT (1970-2024) "]
+        direction TB
+        T1["💡 Idea"] 
+        T2["📞 Find Devs<br/>💰 $5K-$50K<br/>⏰ 2-3 months"]
+        T3["📅 Meetings<br/>🤯 Miscommunication<br/>📄 100-page specs"]
+        T4["🏗️ Dev Hell<br/>⏳ 3-6 months<br/>😰 Delays"]
+        T5["🐛 Bug Hunt<br/>🔄 Fix 1, Create 3<br/>💸 Overruns"]
+        T6["🧪 Testing<br/>⏰ More weeks<br/>🤞 Hope"]
+        T7["🚀 Launch<br/>💀 Fires<br/>😭 3AM calls"]
+        T8["💸 Maintenance<br/>💰 Monthly costs<br/>🔄 Never ends"]
+        
+        T1 --> T2 --> T3 --> T4 --> T5 --> T6 --> T7 --> T8
     end
     
-    subgraph CODEZILLA_WAY["🦖 THE NEW WAY (2024-∞)"]
-        C1["💡 You have an idea"] --> C2["🗣️ Tell CODEZILLA<br/>💰 $0 to start<br/>⚡ 30 seconds"]
-        C2 --> C3["🤖 Perfect understanding<br/>🧠 Instant analysis<br/>📊 Market research included"]
-        C3 --> C4["🏗️ Autonomous building<br/>⚡ 15-60 minutes<br/>🎯 Zero delays"]
-        C4 --> C5["✅ Self-testing<br/>🧪 85% coverage automatic<br/>🔍 Bug prevention mode"]
-        C5 --> C6["🚀 Auto-deployment<br/>🌐 Live immediately<br/>📊 Monitoring included"]
-        C6 --> C7["🤖 Self-maintenance<br/>🆓 Zero ongoing costs<br/>🔄 Continuous improvement"]
+    subgraph NEW[" 🦖 CODEZILLA WAY (2024-∞) "]
+        direction TB
+        C1["💡 Idea"]
+        C2["🗣️ Tell CODEZILLA<br/>💰 $0<br/>⚡ 30 seconds"]
+        C3["🤖 Understanding<br/>🧠 Analysis<br/>📊 Research"]
+        C4["🏗️ Building<br/>⚡ 15-60 min<br/>🎯 Zero delays"]
+        C5["✅ Testing<br/>🧪 85% coverage<br/>🔍 Prevention"]
+        C6["🚀 Deploy<br/>🌐 Live now<br/>📊 Monitoring"]
+        C7["🤖 Maintenance<br/>🆓 Zero cost<br/>🔄 Improvement"]
+        
+        C1 --> C2 --> C3 --> C4 --> C5 --> C6 --> C7
     end
     
-    style T1 fill:#ffebee,stroke:#d32f2f,stroke-width:2px
-    style T8 fill:#ffebee,stroke:#d32f2f,stroke-width:2px
-    style C1 fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px
-    style C7 fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px
+    %% Styling
+    classDef oldStyle fill:#ffebee,stroke:#d32f2f,stroke-width:3px,color:#000
+    classDef newStyle fill:#e8f5e8,stroke:#2e7d32,stroke-width:3px,color:#000
+    classDef oldBox fill:#ffcdd2,stroke:#d32f2f,stroke-width:4px
+    classDef newBox fill:#c8e6c9,stroke:#2e7d32,stroke-width:4px
+    
+    class T1,T2,T3,T4,T5,T6,T7,T8 oldStyle
+    class C1,C2,C3,C4,C5,C6,C7 newStyle
+    class OLD oldBox
+    class NEW newBox
 ```
 
 ---
