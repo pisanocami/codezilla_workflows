@@ -378,48 +378,59 @@ flowchart LR
 While you're still googling "how to exit vim," CODEZILLA has **100+ specialized tools** working in perfect harmony:
 
 ```mermaid
-graph TD
-    CODEZILLA["🦖 CODEZILLA'S ARSENAL<br/>100+ Bug-Crushing Tools"]
+flowchart TB
+    subgraph ARSENAL[" 🦖 CODEZILLA'S WEAPON ARSENAL "]
+        CORE["🎯 CORE POWER<br/>⚡ 100+ Tools Ready"]
+    end
     
-    CODEZILLA --> FILES["📁 FILE SORCERY<br/>Complete code mastery"]
-    CODEZILLA --> WEB["🌐 WEB WIZARDRY<br/>Browser automation & testing"]
-    CODEZILLA --> SYSTEM["💻 SYSTEM CONTROL<br/>Terminal & process management"]
-    CODEZILLA --> MEMORY["🧠 PERFECT MEMORY<br/>Never forgets anything"]
-    CODEZILLA --> DEPLOY["🚀 DEPLOY MAGIC<br/>Push to any platform"]
-    CODEZILLA --> API["🔗 API MASTERY<br/>Connect to any service"]
+    subgraph CATEGORIES[" 💀 6 CATEGORIES OF DESTRUCTION "]
+        FILES["📁 FILE SORCERY<br/>🔥 Code Mastery"]
+        WEB["🌐 WEB WIZARDRY<br/>🤖 Browser Control"] 
+        SYSTEM["💻 SYSTEM DOMINATION<br/>⚡ Terminal Power"]
+        MEMORY["🧠 PERFECT MEMORY<br/>♾️ Never Forgets"]
+        DEPLOY["🚀 DEPLOY MAGIC<br/>☁️ Any Platform"]
+        API["🔗 API MASTERY<br/>🌍 Any Service"]
+    end
     
-    FILES --> F1["📖 Read any file<br/>Understand code instantly<br/>500+ languages supported"]
-    FILES --> F2["✏️ Edit surgically<br/>Change only what's needed<br/>Zero side effects"]
-    FILES --> F3["📝 Create from scratch<br/>Generate perfect code<br/>Best practices included"]
+    CORE --> FILES
+    CORE --> WEB
+    CORE --> SYSTEM
+    CORE --> MEMORY
+    CORE --> DEPLOY
+    CORE --> API
     
-    WEB --> W1["🌐 Browser control<br/>Puppeteer automation<br/>Real user simulation"]
-    WEB --> W2["🐛 Debug console<br/>Error detection & analysis<br/>Performance monitoring"]
-    WEB --> W3["📊 Lighthouse audits<br/>Web Vitals optimization<br/>Accessibility checks"]
+    %% Power Indicators
+    FILES -.->|"500+ Languages"| POWER1["💥"]
+    WEB -.->|"Real Automation"| POWER2["💥"]
+    SYSTEM -.->|"Cross-Platform"| POWER3["💥"]
+    MEMORY -.->|"Infinite Storage"| POWER4["💥"]
+    DEPLOY -.->|"Zero Config"| POWER5["💥"]
+    API -.->|"Universal Connect"| POWER6["💥"]
     
-    SYSTEM --> S1["⚡ Command execution<br/>Cross-platform compatibility<br/>Safe sandboxing"]
-    SYSTEM --> S2["📦 Package management<br/>Dependency resolution<br/>Version compatibility"]
-    SYSTEM --> S3["🔧 Environment setup<br/>Docker containers<br/>CI/CD pipelines"]
+    %% Styling
+    classDef coreStyle fill:#4b0082,stroke:#fff,stroke-width:4px,color:#fff,font-weight:bold
+    classDef categoryStyle fill:#1a1a1a,stroke:#00ff00,stroke-width:3px,color:#00ff00,font-weight:bold
+    classDef powerStyle fill:#ff0000,stroke:#fff,stroke-width:2px,color:#fff
+    classDef arsenalBox fill:#000080,stroke:#fff,stroke-width:4px,color:#fff
+    classDef categoriesBox fill:#000000,stroke:#00ff00,stroke-width:4px,color:#00ff00
     
-    MEMORY --> M1["💾 Code patterns<br/>Your style preferences<br/>Team conventions"]
-    MEMORY --> M2["📚 Project knowledge<br/>Architecture decisions<br/>Business logic"]
-    MEMORY --> M3["🔄 Solution history<br/>Bug fixes applied<br/>Optimization patterns"]
-    
-    DEPLOY --> D1["☁️ Cloud platforms<br/>AWS, Azure, GCP<br/>Auto-scaling setup"]
-    DEPLOY --> D2["🌐 Web hosting<br/>Netlify, Vercel<br/>CDN configuration"]
-    DEPLOY --> D3["🔒 Security setup<br/>SSL certificates<br/>Monitoring alerts"]
-    
-    API --> A1["📝 Notion integration<br/>Database management<br/>Content organization"]
-    API --> A2["🐙 GitHub mastery<br/>Repository management<br/>CI/CD automation"]
-    API --> A3["💳 Payment systems<br/>Stripe, PayPal<br/>E-commerce ready"]
-    
-    style CODEZILLA fill:#4b0082,stroke:#fff,stroke-width:3px,color:#fff
-    style FILES fill:#ff5722,stroke:#fff,stroke-width:2px,color:#fff
-    style WEB fill:#2196f3,stroke:#fff,stroke-width:2px,color:#fff
-    style SYSTEM fill:#4caf50,stroke:#fff,stroke-width:2px,color:#fff
-    style MEMORY fill:#9c27b0,stroke:#fff,stroke-width:2px,color:#fff
-    style DEPLOY fill:#ff9800,stroke:#fff,stroke-width:2px,color:#fff
-    style API fill:#00bcd4,stroke:#fff,stroke-width:2px,color:#fff
+    class CORE coreStyle
+    class FILES,WEB,SYSTEM,MEMORY,DEPLOY,API categoryStyle
+    class POWER1,POWER2,POWER3,POWER4,POWER5,POWER6 powerStyle
+    class ARSENAL arsenalBox
+    class CATEGORIES categoriesBox
 ```
+
+### 🔥 **Each Category Contains 15-20 Specialized Tools:**
+
+| 🎯 **Category** | 💀 **Destruction Level** | ⚡ **Key Powers** |
+|---|---|---|
+| 📁 **FILE SORCERY** | **MAXIMUM** | Read, Edit, Create, Search, Transform |
+| 🌐 **WEB WIZARDRY** | **DEVASTATING** | Automate, Debug, Test, Monitor, Optimize |
+| 💻 **SYSTEM DOMINATION** | **BRUTAL** | Execute, Manage, Deploy, Secure, Scale |
+| 🧠 **PERFECT MEMORY** | **INFINITE** | Remember, Learn, Adapt, Predict, Evolve |
+| 🚀 **DEPLOY MAGIC** | **INSTANT** | Cloud, Web, Mobile, Desktop, Everywhere |
+| 🔗 **API MASTERY** | **UNIVERSAL** | Connect, Integrate, Sync, Automate, Control |
 
 ---
 
