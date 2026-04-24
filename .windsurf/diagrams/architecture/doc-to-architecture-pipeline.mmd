@@ -1,0 +1,115 @@
+graph TB
+    %% Pipeline del workflow /generar-arquitectura
+    subgraph "📥 Entrada"
+        DOC1[PRD / Specs]
+        DOC2[READMEs / RFCs]
+        DOC3[Issues / PRs]
+        DOC4[Transcripciones]
+    end
+
+    subgraph "🔧 Normalización"
+        PDF[pdftotext]
+        DOCX[pandoc]
+        MD[lectura directa]
+        WEB[curl + pandoc]
+    end
+
+    subgraph "🧠 Extracción de señales"
+        GOALS[Objetivos]
+        ACTORS[Actores]
+        UC[Casos de uso]
+        FR[Requisitos funcionales]
+        NFR[Requisitos no-funcionales]
+        DATA[Entidades de datos]
+        INT[Integraciones]
+        CONS[Restricciones]
+    end
+
+    subgraph "📐 Modelo consolidado"
+        MODEL[(model.yaml)]
+        ADR[DECISIONS.md]
+    end
+
+    subgraph "🎨 Vistas generadas"
+        V1[01 C4 Contexto]
+        V2[02 C4 Contenedores]
+        V3[03 C4 Componentes]
+        V4[04 Flujo de datos]
+        V5[05 Secuencia]
+        V6[06 ERD]
+        V7[07 Estados]
+        V8[08 Despliegue]
+    end
+
+    subgraph "✅ Validación"
+        CHK1{Refs válidas?}
+        CHK2{NFR cubiertos?}
+        CHK3{Mermaid renderiza?}
+    end
+
+    subgraph "📦 Entregable"
+        OUT[ARCHITECTURE.md]
+        SVG[diagramas SVG/PNG]
+    end
+
+    DOC1 --> PDF
+    DOC1 --> DOCX
+    DOC2 --> MD
+    DOC3 --> WEB
+    DOC4 --> MD
+
+    PDF --> GOALS
+    DOCX --> ACTORS
+    MD --> UC
+    WEB --> INT
+    MD --> FR
+    MD --> NFR
+    MD --> DATA
+    MD --> CONS
+
+    GOALS --> MODEL
+    ACTORS --> MODEL
+    UC --> MODEL
+    FR --> MODEL
+    NFR --> MODEL
+    DATA --> MODEL
+    INT --> MODEL
+    CONS --> MODEL
+
+    MODEL --> ADR
+    MODEL --> V1
+    MODEL --> V2
+    MODEL --> V3
+    MODEL --> V4
+    MODEL --> V5
+    MODEL --> V6
+    MODEL --> V7
+    MODEL --> V8
+
+    V1 --> CHK1
+    V2 --> CHK1
+    V3 --> CHK1
+    V4 --> CHK2
+    V5 --> CHK2
+    V6 --> CHK1
+    V7 --> CHK2
+    V8 --> CHK3
+
+    CHK1 -->|OK| OUT
+    CHK2 -->|OK| OUT
+    CHK3 -->|OK| SVG
+    CHK1 -->|Falla| MODEL
+    CHK2 -->|Falla| MODEL
+    CHK3 -->|Falla| V1
+
+    classDef input fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+    classDef process fill:#f3e5f5,stroke:#4a148c,stroke-width:2px;
+    classDef signal fill:#e8f5e8,stroke:#1b5e20,stroke-width:2px;
+    classDef artifact fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+    classDef gate fill:#fce4ec,stroke:#880e4f,stroke-width:2px;
+
+    class DOC1,DOC2,DOC3,DOC4 input;
+    class PDF,DOCX,MD,WEB process;
+    class GOALS,ACTORS,UC,FR,NFR,DATA,INT,CONS signal;
+    class MODEL,ADR,V1,V2,V3,V4,V5,V6,V7,V8,OUT,SVG artifact;
+    class CHK1,CHK2,CHK3 gate;

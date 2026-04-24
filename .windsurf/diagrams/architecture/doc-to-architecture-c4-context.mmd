@@ -1,0 +1,39 @@
+graph TB
+    %% Plantilla C4 - Nivel 1 (Contexto) generada por /generar-arquitectura
+    subgraph "👥 Actores"
+        USR[👤 Usuario final<br/>consume la app]
+        ADM[🛠️ Administrador<br/>configura y monitorea]
+        ANA[📊 Analista<br/>explota datos]
+    end
+
+    subgraph "🎯 Sistema objetivo"
+        SYS[(🧠 System Under Design<br/>núcleo de negocio)]
+    end
+
+    subgraph "☁️ Sistemas externos"
+        AUTH[🔐 Proveedor de identidad<br/>OAuth / SSO]
+        PAY[💳 Pasarela de pagos]
+        MAIL[📧 Proveedor de email]
+        OBS[📈 Observabilidad<br/>logs / métricas / traces]
+        STORE[🗄️ Almacenamiento de objetos]
+        LLM[🤖 Proveedor LLM<br/>generación / embeddings]
+    end
+
+    USR -->|UI web / móvil| SYS
+    ADM -->|Panel admin| SYS
+    ANA -->|Exports / BI| SYS
+
+    SYS -->|verifica sesión| AUTH
+    SYS -->|cobros / reembolsos| PAY
+    SYS -->|notificaciones| MAIL
+    SYS -->|logs / métricas| OBS
+    SYS -->|archivos / backups| STORE
+    SYS -->|completions / embeddings| LLM
+
+    classDef actor fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+    classDef system fill:#e8f5e8,stroke:#1b5e20,stroke-width:3px;
+    classDef external fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+
+    class USR,ADM,ANA actor;
+    class SYS system;
+    class AUTH,PAY,MAIL,OBS,STORE,LLM external;
